@@ -3,6 +3,7 @@ import {
   isAuthenticated, buildLoginUrl, logout as apiLogout,
   getGrudgeId, getAccountId, getAuthToken,
   getCharactersEnvelope, activateCharacter as apiActivateCharacter,
+  syncWalletOnLogin, getWalletStatus,
 } from "../services/grudgeAPI"
 import { mergeEraSlots, ERA_META } from "../lib/gameEras"
 
@@ -20,6 +21,25 @@ export const AccountProvider = (props) => {
   const [activeCharacterId, setActiveCharacterId] = useState(
     localStorage.getItem('grudge_active_character') || null
   )
+  const [walletAddress, setWalletAddress] = useState(null)
+  const [gbuxBalance, setGbuxBalance] = useState(0)
+  const [walletLoading, setWalletLoading] = useState(false)
+
+  const syncWallet = async () => {
+    if (!isAuthenticated()) return null
+    setWalletLoading(true)
+    try {
+      const status = await syncWalletOnLogin()
+      if (status) {
+        setWalletAddress(status.walletAddress || null)
+        setGbuxBalance(Number(status.gbuxBalance ?? 0))
+      }
+      window.dispatchEvent(new CustomEvent('grudge-wallet-updated', { detail: status }))
+      return status
+    } finally {
+      setWalletLoading(false)
+    }
+  }
 
   const loadRoster = async (era = gameEra) => {
     const envelope = await getCharactersEnvelope(era)
@@ -50,15 +70,17 @@ export const AccountProvider = (props) => {
       if (ssoUsername) localStorage.setItem('grudge_username', ssoUsername)
       setGrudgeId(ssoGrudgeId || '')
       setConnected(true)
+      syncWallet().catch(() => {})
       // Clean URL
       window.history.replaceState({}, '', window.location.pathname)
     }
   }, [])
 
-  // Load era roster when connected or era changes
+  // Load era roster + canonical wallet when connected or era changes
   useEffect(() => {
     if (connected) {
       loadRoster(gameEra).catch(() => {})
+      syncWallet().catch(() => {})
     }
   }, [connected, gameEra])
 
@@ -70,9 +92,14 @@ export const AccountProvider = (props) => {
       setGrudgeId(getGrudgeId() || '')
       if (hasToken) {
         loadRoster(gameEra).catch(() => {})
+        syncWallet().catch(() => {})
+      } else {
+        setWalletAddress(null)
+        setGbuxBalance(0)
       }
     }
     window.addEventListener('grudge-auth-updated', refreshAuth)
+    window.addEventListener('grudge-auth:success', refreshAuth)
     // Also catch storage events (cross-tab) and focus
     const onStorage = (e) => { if (e.key && e.key.includes('grudge')) refreshAuth() }
     window.addEventListener('storage', onStorage)
@@ -100,6 +127,8 @@ export const AccountProvider = (props) => {
     setGrudgeId('')
     setCharacters([])
     setActiveCharacterId(null)
+    setWalletAddress(null)
+    setGbuxBalance(0)
   }
 
   const selectCharacter = async (id) => {
@@ -139,9 +168,12 @@ export const AccountProvider = (props) => {
         eraSlots,
         eraMeta: ERA_META,
         refreshRoster: () => loadRoster(gameEra),
+        walletAddress,
+        gbuxBalance,
+        walletLoading,
+        syncWallet,
         // Legacy compat (some components may reference these)
-        walletAddress: grudgeId,
-        setWalletAddress: setGrudgeId,
+        setWalletAddress,
         ensName: null,
         setEnsName: () => {},
         setConnected,

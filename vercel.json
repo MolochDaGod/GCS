@@ -3,27 +3,58 @@
   "outputDirectory": "build",
   "installCommand": "npm install --legacy-peer-deps",
   "framework": "vite",
+  "redirects": [
+    {
+      "source": "/craft",
+      "destination": "https://grudgewarlords.com/craft/?from=gcs&era=warlords",
+      "permanent": false
+    },
+    {
+      "source": "/craft/:path*",
+      "destination": "https://grudgewarlords.com/craft/:path*?from=gcs&era=warlords",
+      "permanent": false
+    },
+    {
+      "source": "/main-panel",
+      "destination": "https://ui.grudge-studio.com/main-panel.html?era=warlords&tab=craft&from=gcs",
+      "permanent": false
+    },
+    {
+      "source": "/panel",
+      "destination": "https://ui.grudge-studio.com/main-panel.html?era=warlords&tab=craft&from=gcs",
+      "permanent": false
+    },
+    {
+      "source": "/wcs",
+      "destination": "https://wcs.grudge-studio.com/?from=gcs&era=warlords",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    { "source": "/hub", "destination": "/index.html" },
+    { "source": "/warlords", "destination": "/index.html" },
     { "source": "/api/assets/:path*", "destination": "https://assets.grudge-studio.com/:path*" },
-    { "source": "/api/characters", "destination": "https://grudge-builder-production.up.railway.app/api/characters" },
-    { "source": "/api/characters/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/characters/:path*" },
-    { "source": "/api/wallet/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/wallet/:path*" },
-    { "source": "/api/nfts/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/nfts/:path*" },
-    { "source": "/api/island/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/island/:path*" },
-    { "source": "/api/islands/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/islands/:path*" },
-    { "source": "/api/account", "destination": "https://grudge-builder-production.up.railway.app/api/account" },
-    { "source": "/api/account/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/account/:path*" },
-    { "source": "/api/inventory/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/inventory/:path*" },
-    { "source": "/api/party/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/party/:path*" },
-    { "source": "/api/auth/puter", "destination": "https://grudge-builder-production.up.railway.app/api/auth/puter" },
-    { "source": "/api/auth/login", "destination": "https://grudge-builder-production.up.railway.app/api/auth/login" },
-    { "source": "/api/auth/register", "destination": "https://grudge-builder-production.up.railway.app/api/auth/register" },
-    { "source": "/api/auth/me", "destination": "https://grudge-builder-production.up.railway.app/api/auth/me" },
-    { "source": "/api/auth/verify", "destination": "https://grudge-builder-production.up.railway.app/api/auth/verify" },
-    { "source": "/api/auth/session/exchange", "destination": "https://grudge-builder-production.up.railway.app/api/auth/session/exchange" },
+    { "source": "/api/characters", "destination": "https://grudge-api-production-0d46.up.railway.app/api/characters" },
+    { "source": "/api/characters/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/characters/:path*" },
+    { "source": "/api/wallet/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/wallet/:path*" },
+    { "source": "/api/nfts/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/nfts/:path*" },
+    { "source": "/api/island/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/island/:path*" },
+    { "source": "/api/islands/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/islands/:path*" },
+    { "source": "/api/account", "destination": "https://grudge-api-production-0d46.up.railway.app/api/account" },
+    { "source": "/api/account/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/account/:path*" },
+    { "source": "/api/inventory/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/inventory/:path*" },
+    { "source": "/api/party/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/party/:path*" },
+    { "source": "/api/auth/puter", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/puter" },
+    { "source": "/api/auth/login", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/login" },
+    { "source": "/api/auth/register", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/register" },
+    { "source": "/api/auth/me", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/me" },
+    { "source": "/api/auth/verify", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/verify" },
+    { "source": "/api/auth/session/exchange", "destination": "https://grudge-api-production-0d46.up.railway.app/api/auth/session/exchange" },
     { "source": "/api/auth/:path*", "destination": "https://id.grudge-studio.com/auth/:path*" },
     { "source": "/api/ai/:path*", "destination": "https://ai.grudge-studio.com/:path*" },
-    { "source": "/api/:path*", "destination": "https://grudge-builder-production.up.railway.app/api/:path*" },
+    { "source": "/api/admin/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/admin/:path*" },
+    { "source": "/api/rewards/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/rewards/:path*" },
+    { "source": "/api/:path*", "destination": "https://grudge-api-production-0d46.up.railway.app/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [

@@ -1,5 +1,11 @@
 import React, { useContext } from "react"
 import { AccountContext } from "../context/AccountContext"
+import { ViewContext, ViewMode } from "../context/ViewContext"
+import {
+  craftSuiteUrl,
+  mainPanelUrl,
+  wcsHubUrl,
+} from "../lib/fleet/warlordsSurfaces"
 
 // Hydra SVG mark — three overlapping ellipses forming heads, shared with hotkeys.html
 function HydraMark({ size = 20 }) {
@@ -15,8 +21,13 @@ function HydraMark({ size = 20 }) {
   )
 }
 
+import { truncateWallet } from "../services/grudgeAPI"
+
 export default function BrandBar() {
-  const { connected, grudgeId, login, logout } = useContext(AccountContext)
+  const { connected, grudgeId, gbuxBalance, walletAddress, walletLoading, login, logout, activeCharacterId } =
+    useContext(AccountContext)
+  const { setViewMode } = useContext(ViewContext)
+  const charId = activeCharacterId || null
 
   return (
     <div className="gcs-brand-bar" role="banner">
@@ -28,6 +39,27 @@ export default function BrandBar() {
         <span className="gcs-studio-name">Grudge Character Studio</span>
       </a>
 
+      <nav className="gcs-fleet-nav" aria-label="Warlords production" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginLeft: 12 }}>
+        <button
+          type="button"
+          className="gcs-btn"
+          style={{ fontSize: 11, padding: '4px 8px' }}
+          onClick={() => setViewMode(ViewMode.WARLORDS_HUB)}
+          title="Warlords 4-slot hub"
+        >
+          Warlords
+        </button>
+        <a className="gcs-btn" style={{ fontSize: 11, padding: '4px 8px', textDecoration: 'none' }} href={craftSuiteUrl(charId)} target="_blank" rel="noopener noreferrer">
+          Craft
+        </a>
+        <a className="gcs-btn" style={{ fontSize: 11, padding: '4px 8px', textDecoration: 'none' }} href={mainPanelUrl(charId, 'craft')} target="_blank" rel="noopener noreferrer">
+          Panel
+        </a>
+        <a className="gcs-btn" style={{ fontSize: 11, padding: '4px 8px', textDecoration: 'none' }} href={wcsHubUrl(charId)} target="_blank" rel="noopener noreferrer">
+          WCS
+        </a>
+      </nav>
+
       {/* Right: account state */}
       <div className="gcs-account-area">
         {connected ? (
@@ -35,6 +67,20 @@ export default function BrandBar() {
             <span className="gcs-grudge-id">
               {grudgeId ? `#${grudgeId}` : "Connected"}
             </span>
+            {walletLoading ? (
+              <span className="gcs-grudge-id">Wallet…</span>
+            ) : (
+              <>
+                <span className="gcs-grudge-id" title="GBUX balance">
+                  {Number(gbuxBalance || 0).toLocaleString()} GBUX
+                </span>
+                {walletAddress && (
+                  <span className="gcs-grudge-id" title={walletAddress}>
+                    {truncateWallet(walletAddress)}
+                  </span>
+                )}
+              </>
+            )}
             <button className="gcs-btn gcs-btn-logout" onClick={logout} title="Sign out">
               Sign Out
             </button>

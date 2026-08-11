@@ -22,6 +22,7 @@ import Mint from "./pages/Mint"
 import Optimizer from "./pages/Optimizer"
 import Save from "./pages/Save"
 import Wallet from "./pages/Wallet"
+import WarlordsHub from "./pages/WarlordsHub"
 
 // dynamically import the manifest
 const assetImportPath = import.meta.env.VITE_ASSET_PATH + "/manifest.json"
@@ -160,6 +161,7 @@ export default function App() {
     [ViewMode.LOAD]: <Load />,
     [ViewMode.MINT]: <Mint />,
     [ViewMode.SAVE]: <Save />,
+    [ViewMode.WARLORDS_HUB]: <WarlordsHub />,
   }
 
   let lastTap = 0
@@ -185,7 +187,7 @@ export default function App() {
     if (lookAtManager != null){
       updateCameraPosition()
       lookAtManager.enabled = true
-      if ([ViewMode.LANDING, ViewMode.CREATE, ViewMode.CLAIM, ViewMode.LOAD, ViewMode.CLAIM, ViewMode.CLAIM].includes(viewMode))
+      if ([ViewMode.LANDING, ViewMode.CREATE, ViewMode.CLAIM, ViewMode.LOAD, ViewMode.WARLORDS_HUB, ViewMode.CLAIM, ViewMode.CLAIM].includes(viewMode))
         showEnvironmentModels(false)
       else
         showEnvironmentModels(true)

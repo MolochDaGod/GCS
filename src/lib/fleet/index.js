@@ -20,6 +20,9 @@ import {
   fleetApi,
   buildSsoLoginUrl,
   VERCEL_FLEET_REWRITES,
+  WARLORDS_CRAFT,
+  WARLORDS_MAIN_PANEL,
+  WARLORDS_WCS,
 } from './config.js';
 
 import {
@@ -47,6 +50,9 @@ export {
   fleetApi,
   buildSsoLoginUrl,
   VERCEL_FLEET_REWRITES,
+  WARLORDS_CRAFT,
+  WARLORDS_MAIN_PANEL,
+  WARLORDS_WCS,
   getToken,
   setToken,
   isAuthenticated,
@@ -55,6 +61,19 @@ export {
   pickupSsoFromUrl,
   GrudgeAccountSDK,
 };
+
+export {
+  WARLORDS_SURFACES,
+  WARLORDS_SLOT_COUNT,
+  craftSuiteUrl,
+  mainPanelUrl,
+  wcsHubUrl,
+  playUrl,
+  withWarlordsHandoff,
+  resolveWarlordsPathIntent,
+  openWarlordsSurface,
+  foundryCreateUrl,
+} from './warlordsSurfaces.js';
 
 /**
  * Wire a Grudge game to the fleet in one call.

@@ -3,7 +3,8 @@
 export const GAME_ERAS = ['warlords', 'nexus', 'armada'];
 
 export const DEFAULT_ERA_SLOTS = {
-  warlords: { max: 5, activeCharacterId: null },
+  /** Product: 4 Warlords heroes per account (MMO roster on GCS hub) */
+  warlords: { max: 4, activeCharacterId: null },
   nexus: { max: 2, activeCharacterId: null },
   armada: { max: 2, activeCharacterId: null },
 };

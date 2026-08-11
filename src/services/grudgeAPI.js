@@ -255,6 +255,53 @@ export async function getOwnedAssetIds() {
   }
 }
 
+// ── Canonical Wallet (Crossmint custodial, tied to Grudge ID) ────
+
+export async function getWalletStatus() {
+  try {
+    return await apiFetch('/api/wallet/status');
+  } catch {
+    return { hasWallet: false, walletType: null, walletAddress: null, gbuxBalance: 0 };
+  }
+}
+
+export async function ensureWallet(email) {
+  const status = await getWalletStatus();
+  if (status?.hasWallet) return status;
+
+  const walletEmail = email
+    || `${localStorage.getItem('grudge_username') || 'player'}@grudgewarlords.com`;
+  await apiFetch('/api/wallet/create', {
+    method: 'POST',
+    body: JSON.stringify({ email: walletEmail }),
+  });
+  return getWalletStatus();
+}
+
+export async function syncWalletOnLogin(email) {
+  try {
+    return await ensureWallet(email);
+  } catch (err) {
+    console.warn('[GrudgeAPI] wallet sync:', err.message);
+    return getWalletStatus();
+  }
+}
+
+export async function fetchNfts() {
+  try {
+    const data = await apiFetch('/api/nfts');
+    return Array.isArray(data) ? data : (data.nfts || []);
+  } catch {
+    return [];
+  }
+}
+
+export function truncateWallet(addr, head = 6, tail = 4) {
+  if (!addr) return '—';
+  if (addr.length <= head + tail + 1) return addr;
+  return `${addr.slice(0, head)}…${addr.slice(-tail)}`;
+}
+
 // ── Health check ─────────────────────────────────────────────────
 
 export async function checkHealth() {

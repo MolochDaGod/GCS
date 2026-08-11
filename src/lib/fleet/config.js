@@ -5,10 +5,16 @@
 
 export const AUTH_GATEWAY = 'https://id.grudge-studio.com';
 export const GAME_API = 'https://api.grudge-studio.com';
-export const GAME_DATA_RAILWAY = 'https://grudge-builder-production.up.railway.app';
+/** Railway player SSOT (prefer 0d46 production when available) */
+export const GAME_DATA_RAILWAY =
+  import.meta.env.VITE_GAME_DATA ||
+  'https://grudge-api-production-0d46.up.railway.app';
 export const ASSETS_CDN = 'https://assets.grudge-studio.com';
 export const AI_GATEWAY = 'https://ai.grudge-studio.com';
 export const OBJECTSTORE = 'https://objectstore.grudge-studio.com/api/v1';
+export const WARLORDS_CRAFT = 'https://grudgewarlords.com/craft/';
+export const WARLORDS_MAIN_PANEL = 'https://ui.grudge-studio.com/main-panel.html';
+export const WARLORDS_WCS = 'https://wcs.grudge-studio.com/';
 
 export const CROSSMINT_CHARACTER_COLLECTION = '5061318d-ff65-4893-ac4b-9b28efb18ace';
 export const CROSSMINT_ISLAND_COLLECTION = 'a8f3e2d1-4b5c-6d7e-8f9a-0b1c2d3e4f5a';

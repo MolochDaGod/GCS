@@ -24,6 +24,19 @@ function Landing() {
     !isMute && playSound('backNextButton');
   }
 
+  const openWarlordsHub = () => {
+    setGameEra('warlords')
+    setAccountEra('warlords')
+    setViewMode(ViewMode.WARLORDS_HUB)
+    !isMute && playSound('backNextButton')
+    try {
+      const url = new URL(window.location.href)
+      url.pathname = '/hub'
+      url.searchParams.set('era', 'warlords')
+      window.history.replaceState({}, '', url.pathname + url.search)
+    } catch { /* */ }
+  }
+
   const createVRMCharacter = () => {
     setViewMode(ViewMode.CLAIM)
     !isMute && playSound('backNextButton');
@@ -70,6 +83,26 @@ function Landing() {
         ))}
       </div>
       <div className={styles.eraHint}>{ERA_META[gameEra].description}</div>
+      {gameEra === 'warlords' && (
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, gap: 10, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={openWarlordsHub}
+            style={{
+              border: '1px solid #d4a84b',
+              background: 'rgba(212,168,75,0.15)',
+              color: '#d4a84b',
+              padding: '10px 16px',
+              borderRadius: 8,
+              fontWeight: 700,
+              cursor: 'pointer',
+              letterSpacing: '0.04em',
+            }}
+          >
+            Warlords hub · craft · main panel · WCS
+          </button>
+        </div>
+      )}
       <div className={styles.buttonContainer}>
         <button className={styles.button} onClick={createCharacter}>
           <img src="./assets/media/btn_create_character.png" />
