@@ -1,3 +1,8 @@
+// MUST be the very first import: overrides Three.PropertyBinding.sanitizeNodeName
+// so Biped bones with whitespace (e.g. "Bip001 Pelvis") bind correctly. Fixes
+// the /prefab animation freeze. Harmless to VRM/Mixamo/underscore rigs.
+import "./boot/patchThree"
+
 import { Web3Provider } from "@ethersproject/providers"
 import { Web3ReactProvider } from "@web3-react/core"
 import React, { Suspense } from "react"
